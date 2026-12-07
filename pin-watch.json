@@ -44,7 +44,7 @@
     {
       "id": "jma-gis-areas",
       "title": "気象庁の予報区等 GIS データが更新された",
-      "check": { "type": "page-text-after", "url": "https://www.data.jma.go.jp/developer/gis.html", "marker": "更新履歴", "text": "2026年 2月26日" },
+      "check": { "type": "page-text-after", "url": "https://www.data.jma.go.jp/developer/gis.html", "marker": "更新履歴", "text": "2026年12月2日" },
       "pinsLabel": "すること",
       "pins": ["danything/sonae: 更新されたデータの zip を取り、tools/areas/build.sh・build-weather.sh で static/areas/ を作り直す (docs/map.md の「層と、そのデータの出典・ライセンス」の下)"],
       "after": "作り直したら、この項目の text を更新履歴のいちばん新しい日付に書き換える (消さない)。"
