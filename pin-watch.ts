@@ -55,15 +55,6 @@ const checks: Record<string, (c: Json) => Promise<Result>> = {
     const body = await pageText(url, marker);
     return { ok: !body.includes(text), detail: body.includes(text) ? `まだ「${text}」` : `「${text}」が無くなった` };
   },
-  // 目印のすぐ後の文言が変わったか (上に新しい行を足していく更新履歴の、先頭の行など)。
-  // 古い行は残るので page-text-gone では気づけないものに使う
-  async "page-text-after"({ url, text, marker }) {
-    const body = await pageText(url, marker);
-    const after = body.slice(body.indexOf(marker) + marker.length).trimStart();
-    return after.startsWith(text)
-      ? { ok: false, detail: `「${marker}」の後はまだ「${text}」` }
-      : { ok: true, detail: `「${marker}」の後が「${after.slice(0, 80)}」になった` };
-  },
 };
 
 // ページを字だけにする (タグを外し、空白を 1 つにまとめる)。marker が無ければ作りが変わったとみて error
