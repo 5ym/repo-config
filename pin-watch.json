@@ -21,6 +21,12 @@
       ]
     },
     {
+      "id": "drizzle-kit-1",
+      "title": "drizzle-kit 1.0 が出た (@esbuild-kit が無くなる)",
+      "check": { "type": "npm-stable", "package": "drizzle-kit", "version": "1.0.0" },
+      "pins": ["doa/todoroku (Forgejo): package.json の overrides の esbuild (と //overrides)"]
+    },
+    {
       "id": "dotnet-12-ga",
       "title": ".NET 12 が正式リリースになった",
       "check": { "type": "dotnet-ga", "channel": "12.0" },
