@@ -116,9 +116,10 @@ jobs:
           GH_TOKEN: ${{ steps.app-token.outputs.token }}
         run: |
           set -euo pipefail
-          # 公開リポジトリなら無料で使えるものだけをオンにする (オフに戻すことはしない)。
+          # 公開リポジトリなら無料で使えるものだけをオンにする (オフに戻すことはしない。Dependabot のアラートだけは逆にオフにする)。
           # - シークレットの検出と push の保護: security-settings.json の security_and_analysis
-          # - Dependabot のアラート: 脆弱性を知らせるだけ。直す PR は Renovate が出すので、Dependabot の security updates は触らない
+          # - Dependabot のアラート: オフにする。脆弱性は Renovate が OSV で調べて直す PR を出す (default.json の osvVulnerabilityAlerts)。
+          #   アラートを切ると Dependabot の security updates も止まる
           # - 脆弱性の非公開の報告 (Security → Report a vulnerability)
           # - CodeQL の default setup: fork は除く (上流のコードを毎週解析しても誰も読まない)。
           #   自分の CodeQL の workflow (advanced setup。この repo の codeql.yml を呼ぶものも) を持つリポジトリも除く。
@@ -131,18 +132,18 @@ jobs:
           skipped=0
           err=$(mktemp)
           want=$(jq -S -c '.security_and_analysis | map_values(.status)' security-settings.json)
-          # 1 つ当てる。プランに無い・対象外 (403/404/422) は飛ばし、ほかの失敗は数える
+          # 1 つ当てる (apply リポジトリ 何を オン/オフ gh api の引数…)。プランに無い・対象外 (403/404/422) は飛ばし、ほかの失敗は数える
           apply() {
-            local repo=$1 what=$2
-            shift 2
+            local repo=$1 what=$2 to=$3
+            shift 3
             if gh api "$@" > /dev/null 2>"$err"; then
-              echo "::notice title=$repo::$what をオンにした"
+              echo "::notice title=$repo::$what を${to}にした"
               changed=$((changed + 1))
             elif grep -qE "HTTP (403|404|422)" "$err"; then
               echo "::notice title=$repo::$what を使えない。飛ばす: $(head -c 200 "$err")"
               skipped=$((skipped + 1))
             else
-              echo "::error title=$repo::$what をオンにできなかった: $(head -c 300 "$err")"
+              echo "::error title=$repo::$what を${to}にできなかった: $(head -c 300 "$err")"
               failed=$((failed + 1))
             fi
           }
@@ -179,20 +180,20 @@ jobs:
           while read -r repo fork; do
             have=$(gh api "repos/$repo" | jq -S -c --argjson w "$want" '(.security_and_analysis // {}) | with_entries(select(.key | in($w))) | map_values(.status)')
             if [ "$have" != "$want" ]; then
-              apply "$repo" "シークレットの検出" -X PATCH "repos/$repo" --input security-settings.json
+              apply "$repo" "シークレットの検出" オン -X PATCH "repos/$repo" --input security-settings.json
             fi
-            if ! gh api "repos/$repo/vulnerability-alerts" > /dev/null 2>&1; then
-              apply "$repo" "Dependabot のアラート" -X PUT "repos/$repo/vulnerability-alerts"
+            if gh api "repos/$repo/vulnerability-alerts" > /dev/null 2>&1; then
+              apply "$repo" "Dependabot のアラート" オフ -X DELETE "repos/$repo/vulnerability-alerts"
             fi
             if [ "$(gh api "repos/$repo/private-vulnerability-reporting" -q .enabled 2>/dev/null || echo false)" != "true" ]; then
-              apply "$repo" "脆弱性の非公開の報告" -X PUT "repos/$repo/private-vulnerability-reporting"
+              apply "$repo" "脆弱性の非公開の報告" オン -X PUT "repos/$repo/private-vulnerability-reporting"
             fi
             if [ "$fork" = "false" ]; then
               find_codeql "$repo"
               if [ "$(gh api "repos/$repo/code-scanning/default-setup" -q .state 2>/dev/null || echo unknown)" = "not-configured" ]; then
                 case $codeql in
                   shared | own) echo "::notice title=$repo::自分の CodeQL の workflow (advanced setup) があるので、default setup はオンにしない" ;;
-                  none) apply "$repo" "CodeQL" -X PATCH "repos/$repo/code-scanning/default-setup" -f state=configured ;;
+                  none) apply "$repo" "CodeQL" オン -X PATCH "repos/$repo/code-scanning/default-setup" -f state=configured ;;
                   *)
                     echo "::warning title=$repo::CodeQL の workflow があるか確かめられないので、default setup はオンにしない: $(head -c 200 "$err")"
                     skipped=$((skipped + 1))
@@ -204,5 +205,5 @@ jobs:
               fi
             fi
           done < <(gh api installation/repositories --paginate -q '.repositories[] | select(.archived | not) | "\(.full_name) \(.fork)"')
-          echo "${{ matrix.owner }} のセキュリティの設定: ${changed} 件をオンにした、${skipped} 件は飛ばした、${failed} 件は失敗" >> "$GITHUB_STEP_SUMMARY"
+          echo "${{ matrix.owner }} のセキュリティの設定: ${changed} 件を変えた、${skipped} 件は飛ばした、${failed} 件は失敗" >> "$GITHUB_STEP_SUMMARY"
           [ "$failed" -eq 0 ]
