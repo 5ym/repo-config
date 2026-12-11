@@ -90,11 +90,12 @@ GitHub の `danything`・`5ym` と Forgejo(fj.doany.io)の `doa` は、danything
 
 Renovate の規則などで版を留めているもののうち、**相手が対応したら外すもの**を [pin-watch.json](pin-watch.json) に書いておくと、
 [.github/workflows/pin-watch.yml](.github/workflows/pin-watch.yml) が毎週 (月曜 9:17) 確かめ、外せるようになったらこのリポジトリに issue を立てる (5ym に割り当て)。
-固定だけして放置しないため。確かめ方は 4 種類 ([pin-watch.ts](pin-watch.ts)):
+固定だけして放置しないため。確かめ方は 5 種類 ([pin-watch.ts](pin-watch.ts)):
 
 | type | 外せる条件 |
 | --- | --- |
 | `npm-peer` | 最新の版の `peerDependencies` がその版を受け付ける (astro check・svelte-check の TypeScript など) |
+| `npm-dep` | 最新の版の `dependencies` がその版を受け付けるか、依存しなくなった (`overrides` で上げた間接依存) |
 | `npm-stable` | その版以上の正式版が出た (Blades 3.1.0) |
 | `dotnet-ga` | .NET のチャネルが active になった |
 | `page-text-gone` | ページから文言が消えた (MosP の動作環境の表) |

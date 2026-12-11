@@ -21,6 +21,33 @@
       ]
     },
     {
+      "id": "css-what-8-svgo",
+      "title": "svgo が css-what 8 に対応した",
+      "check": { "type": "npm-dep", "package": "svgo", "dep": "css-what", "version": "8.1.0" },
+      "pins": [
+        "danything/blog: package.json の overrides の css-what",
+        "danything/denpa: site/package.json の overrides の css-what"
+      ]
+    },
+    {
+      "id": "css-what-8-tscircuit",
+      "title": "tscircuit が css-select 7 (css-what 8) に対応した",
+      "check": { "type": "npm-dep", "package": "tscircuit", "dep": "css-select", "version": "7.0.0" },
+      "pins": ["danything/outboard: package.json の overrides の css-what"]
+    },
+    {
+      "id": "react-router-7-graphics-debug",
+      "title": "graphics-debug が react-router-dom 7 に対応した",
+      "check": { "type": "npm-dep", "package": "graphics-debug", "dep": "react-router-dom", "version": "7.18.7" },
+      "pins": ["danything/outboard: package.json の overrides の react-router-dom"]
+    },
+    {
+      "id": "drizzle-kit-1",
+      "title": "drizzle-kit 1.0 (@esbuild-kit を使わない) の正式版が出た",
+      "check": { "type": "npm-stable", "package": "drizzle-kit", "version": "1.0.0" },
+      "pins": ["danything/denpa: package.json の overrides の esbuild (drizzle-kit を 1.0 に上げて外す)"]
+    },
+    {
       "id": "dotnet-12-ga",
       "title": ".NET 12 が正式リリースになった",
       "check": { "type": "dotnet-ga", "channel": "12.0" },
