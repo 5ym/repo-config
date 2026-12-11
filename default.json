@@ -4,6 +4,8 @@
     "config:recommended"
   ],
   "rangeStrategy": "bump",
+  "osvVulnerabilityAlerts": true,
+  "dependencyDashboardOSVVulnerabilitySummary": "unresolved",
   "packageRules": [
     {
       "description": "Everything non-major goes in one PR and merges itself. These are small, frequent and reversible by putting the old tag back.",
