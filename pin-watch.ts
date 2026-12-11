@@ -30,10 +30,11 @@ const checks: Record<string, (c: Json) => Promise<Result>> = {
     if (!range) return { ok: false, detail: `${name}@${latest.version} に peerDependencies.${peer} が無い` };
     return { ok: Bun.semver.satisfies(version, range), detail: `${name}@${latest.version} の ${peer} は ${range}` };
   },
-  // 最新の版の dependencies が、その版を受け付けるか (overrides で上げた間接依存)。依存しなくなったら外せる
+  // 最新の版の依存 (optional・peer を含む) が、その版を受け付けるか (overrides で上げた間接依存)。依存しなくなったら外せる
   async "npm-dep"({ package: name, dep, version }) {
     const latest = await json(`https://registry.npmjs.org/${name}/latest`);
-    const range: string | undefined = latest.dependencies?.[dep];
+    const range: string | undefined =
+      latest.dependencies?.[dep] ?? latest.optionalDependencies?.[dep] ?? latest.peerDependencies?.[dep];
     if (!range) return { ok: true, detail: `${name}@${latest.version} は ${dep} に依存していない` };
     return { ok: Bun.semver.satisfies(version, range), detail: `${name}@${latest.version} の ${dep} は ${range}` };
   },

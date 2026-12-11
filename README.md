@@ -95,7 +95,7 @@ Renovate の規則などで版を留めているもののうち、**相手が対
 | type | 外せる条件 |
 | --- | --- |
 | `npm-peer` | 最新の版の `peerDependencies` がその版を受け付ける (astro check・svelte-check の TypeScript など) |
-| `npm-dep` | 最新の版の `dependencies` がその版を受け付けるか、依存しなくなった (`overrides` で上げた間接依存) |
+| `npm-dep` | 最新の版の依存 (`optionalDependencies`・`peerDependencies` を含む) がその版を受け付けるか、依存しなくなった (`overrides` で上げた間接依存) |
 | `npm-stable` | その版以上の正式版が出た (Blades 3.1.0) |
 | `dotnet-ga` | .NET のチャネルが active になった |
 | `page-text-gone` | ページから文言が消えた (MosP の動作環境の表) |
