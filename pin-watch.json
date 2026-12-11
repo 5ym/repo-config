@@ -26,7 +26,8 @@
       "check": { "type": "npm-dep", "package": "svgo", "dep": "css-what", "version": "8.1.0" },
       "pins": [
         "danything/blog: package.json の overrides の css-what",
-        "danything/denpa: site/package.json の overrides の css-what"
+        "danything/denpa: site/package.json の overrides の css-what",
+        "danything/corp: package.json の overrides の css-what"
       ]
     },
     {
