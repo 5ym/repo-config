@@ -45,7 +45,10 @@
       "id": "drizzle-kit-1",
       "title": "drizzle-kit 1.0 (@esbuild-kit を使わない) の正式版が出た",
       "check": { "type": "npm-stable", "package": "drizzle-kit", "version": "1.0.0" },
-      "pins": ["danything/denpa: package.json の overrides の esbuild (drizzle-kit を 1.0 に上げて外す)"]
+      "pins": [
+        "danything/denpa: package.json の overrides の esbuild (drizzle-kit を 1.0 に上げて外す)",
+        "doa/todoroku (Forgejo): package.json の overrides の esbuild と //overrides"
+      ]
     },
     {
       "id": "dotnet-12-ga",
