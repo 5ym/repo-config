@@ -50,6 +50,29 @@ const checks: Record<string, (c: Json) => Promise<Result>> = {
       detail: stable.length ? `正式版 ${stable[0]}` : `${version} 以上の正式版は無い (latest: ${doc["dist-tags"].latest})`,
     };
   },
+  // NuGet の最新の正式版の依存が、その版以上を引くか (直接参照で上げた間接依存)。依存しなくなったら外せる。
+  // 依存の版は下限 (`10.0.2` か `[10.0.2, )`) で、対象のフレームワークのどれか 1 つでも下回れば外せない
+  async "nuget-dep"({ package: name, dep, version }) {
+    const id = name.toLowerCase();
+    const base = `https://api.nuget.org/v3-flatcontainer/${id}`;
+    const { versions }: { versions: string[] } = await json(`${base}/index.json`);
+    const latest = versions.filter((v) => isVersion(v) && !isPrerelease(v)).sort(newestFirst)[0];
+    if (!latest) throw new Error(`${name} に正式版が無い`);
+    const res = await get(`${base}/${latest}/${id}.nuspec`);
+    if (!res.ok) throw new Error(`${name} ${latest} の nuspec: ${res.status}`);
+    const mins = [...(await res.text()).matchAll(/<dependency\s+id="([^"]+)"\s+version="\[?\s*([^,\])"]+)/gi)]
+      .filter((m) => m[1].toLowerCase() === dep.toLowerCase())
+      // NuGet の版は 2〜4 桁で書ける (`10.0`・`10.0.2.0`)。3 桁にそろえて、読めないもの (排他の `(` など) は error
+      .map((m) => {
+        const parts = m[2].trim().split(".");
+        const v = [...parts, "0", "0"].slice(0, Math.max(3, parts.length)).join(".").replace(/^(\d+\.\d+\.\d+)\.0$/, "$1");
+        if (!isVersion(v)) throw new Error(`${name} ${latest} の ${dep} の版 ${m[2]} が読めない`);
+        return v;
+      });
+    if (mins.length === 0) return { ok: true, detail: `${name} ${latest} は ${dep} に依存していない` };
+    const low = mins.sort((a, b) => Bun.semver.order(a, b))[0];
+    return { ok: Bun.semver.order(low, version) >= 0, detail: `${name} ${latest} の ${dep} は ${low} 以上` };
+  },
   // .NET のチャネルが正式リリース (active) になったか
   async "dotnet-ga"({ channel }) {
     const index = await json("https://dotnetcli.blob.core.windows.net/dotnet/release-metadata/releases-index.json");

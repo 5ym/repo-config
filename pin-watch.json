@@ -16,7 +16,6 @@
       "check": { "type": "npm-peer", "package": "svelte-check", "peer": "typescript", "version": "7.0.0" },
       "pins": [
         "5ym/repo-config: default.json の typescript allowedVersions <7",
-        "5ym/noren: renovate.json の typescript allowedVersions <7",
         "doa/todoroku・doa/worklog-cloud・doa/tamasagashi (Forgejo): renovate.json の typescript allowedVersions <7"
       ]
     },
@@ -71,6 +70,12 @@
       "title": "MosP の動作環境の PostgreSQL が 13 から変わった",
       "check": { "type": "page-text-gone", "url": "https://www.e-s-mind.com/environment/", "text": "PostgreSQL 13.X", "marker": "ミドルウェア" },
       "pins": ["danything/helm-mosp: renovate.json の postgres allowedVersions 13 系"]
+    },
+    {
+      "id": "bcl-cryptography-identitymodel",
+      "title": "Microsoft.IdentityModel.Tokens が Microsoft.Bcl.Cryptography 11.0.1 以上を引くようになった",
+      "check": { "type": "nuget-dep", "package": "Microsoft.IdentityModel.Tokens", "dep": "Microsoft.Bcl.Cryptography", "version": "11.0.1" },
+      "pins": ["5ym/noren: src/Noren/Noren.csproj の Microsoft.Bcl.Cryptography の直接参照 (GHSA-jhxf-6qff-p2jg)"]
     }
   ]
 }
