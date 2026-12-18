@@ -84,7 +84,8 @@ const checks: Record<string, (c: Json) => Promise<Result>> = {
     });
     if (!res.ok) throw new Error(`${repo}#${issue}: ${res.status}`);
     const { state, state_reason } = await res.json();
-    if (state === "closed" && state_reason !== "completed")
+    // state_reason は古い issue だと null のことがある。null は直したものと同じに扱う
+    if (state === "closed" && state_reason && state_reason !== "completed")
       throw new Error(`${repo}#${issue} は直さずに閉じられた (${state_reason})。固定の理由を見直す`);
     return { ok: state === "closed", detail: `${repo}#${issue} は ${state}${state_reason ? ` (${state_reason})` : ""}` };
   },
