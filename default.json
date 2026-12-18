@@ -36,7 +36,7 @@
       "rangeStrategy": "widen"
     },
     {
-      "description": "svelte-check needs TypeScript 6 and 7 installed side by side, and reads the 7 half through the @typescript/native alias. Bumping the typescript entry to 7 leaves no 6 to pair with, which stops `bun run check` from starting at all. Hold it back until svelte-check drops the dual requirement. This was repeated in ashi, blog, lgtm, xool, yosegaki, mogiri and svelte-slider, so it lives here now; repositories that need a stricter cap (denpa: <6) keep their own rule, which wins because it comes later.",
+      "description": "Hold typescript below 7 while builds run on Bun. With TypeScript 7 as the only typescript, SvelteKit (svelte-kit sync, vite build) and svelte-check use TypeScript 7's sync API, which reads child.stdout._handle.fd; Bun's piped streams have no _handle (oven-sh/bun#39747), so `bun --bun vite build` fails with \"undefined is not an object (evaluating 'stdout._handle.fd')\". svelte-check itself accepts ^7.1.0 since 4.8.0. Until then TypeScript 6 stays as typescript and 7 is read through the @typescript/native alias (svelte-check --tsgo). pin-watch (typescript-7-bun-sync-api) reports when the Bun issue is fixed. Repositories that need a stricter cap keep their own rule, which wins because it comes later.",
       "matchDepNames": [
         "typescript"
       ],
