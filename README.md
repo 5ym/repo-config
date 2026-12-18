@@ -51,6 +51,13 @@ contains(github.event.pull_request.labels.*.name, 'needs-review')
 ほかに `reviewers: ["5ym"]` で PR のレビュワーを指定します。**自動マージする PR にも付ける**
 (`assignAutomerge: true`。Renovate の既定では自動マージの PR にはレビュワーが付かない)。
 
+### TypeScript は 7 未満
+
+svelte-check は 4.8.0 から TypeScript 7.1 を受け付けるが、`typescript` が 7 だけになると SvelteKit (`svelte-kit sync`・`vite build`) と
+svelte-check が TypeScript 7 の sync API を使い、Bun ではそれが動かない (子プロセスのパイプに `_handle.fd` が無い。[oven-sh/bun#39747](https://github.com/oven-sh/bun/issues/39747))。
+それまでは `typescript` を 6 にし、7 は `@typescript/native` の別名で読む (`svelte-check --tsgo`)。直ったら pin-watch の `typescript-7-bun-sync-api` が知らせる。
+もっと厳しく止めたいリポジトリは自分の規則を持つ(後から読まれるほうが勝つ)。
+
 ### .NET は正式版が出るまで上げない
 
 `mcr.microsoft.com/dotnet/sdk:12.0` のような major のタグは、2月の最初のプレビューから11月の正式版までプレビューを指す。
@@ -84,13 +91,14 @@ GitHub の `danything`・`5ym` と Forgejo(fj.doany.io)の `doa` は、danything
 
 Renovate の規則などで版を留めているもののうち、**相手が対応したら外すもの**を [pin-watch.json](pin-watch.json) に書いておくと、
 [.github/workflows/pin-watch.yml](.github/workflows/pin-watch.yml) が毎週 (月曜 9:17) 確かめ、外せるようになったらこのリポジトリに issue を立てる (5ym に割り当て)。
-固定だけして放置しないため。確かめ方は 5 種類 ([pin-watch.ts](pin-watch.ts)):
+固定だけして放置しないため。確かめ方は 7 種類 ([pin-watch.ts](pin-watch.ts)):
 
 | type | 外せる条件 |
 | --- | --- |
 | `npm-peer` | 最新の版の `peerDependencies` がその版を受け付ける (astro check の TypeScript など)。`"latest"` なら相手の今の latest で確かめる (svelte-check は 7.0 を飛ばして `^7.1.0` から受け付けたので、`7.0.0` で確かめていて気づけなかった) |
 | `npm-dep` | 最新の版の依存 (`optionalDependencies`・`peerDependencies` を含む) がその版を受け付けるか、依存しなくなった (`overrides` で上げた間接依存) |
 | `npm-stable` | その版以上の正式版が出た (Blades 3.1.0) |
+| `github-issue-closed` | GitHub の issue が直して閉じられた (Bun の `_handle.fd`)。直さずに閉じられたら error |
 | `nuget-dep` | NuGet の最新の正式版の依存がその版以上を引くか、依存しなくなった (直接参照で上げた間接依存) |
 | `dotnet-ga` | .NET のチャネルが active になった |
 | `page-text-gone` | ページから文言が消えた (MosP の動作環境の表) |

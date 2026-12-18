@@ -28,6 +28,9 @@ jobs:
         with:
           bun-version-file: .bun-version
       - name: 確かめる
+        env:
+          # github-issue-closed が GitHub の API を読む (無くても読めるが、回数の上限が低い)
+          GH_TOKEN: ${{ github.token }}
         run: bun pin-watch.ts > results.json
       - name: 外せるものの issue を立てる
         env:

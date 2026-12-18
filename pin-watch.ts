@@ -75,6 +75,19 @@ const checks: Record<string, (c: Json) => Promise<Result>> = {
     const low = mins.sort((a, b) => Bun.semver.order(a, b))[0];
     return { ok: Bun.semver.order(low, version) >= 0, detail: `${name} ${latest} の ${dep} は ${low} 以上` };
   },
+  // GitHub の issue が直して閉じられたか (相手の不具合待ち)。直さずに閉じられたら人が見直すので error
+  async "github-issue-closed"({ repo, issue }) {
+    const token = process.env.GH_TOKEN;
+    const res = await fetch(`https://api.github.com/repos/${repo}/issues/${issue}`, {
+      headers: { Accept: "application/vnd.github+json", ...(token ? { Authorization: `Bearer ${token}` } : {}) },
+      signal: AbortSignal.timeout(30_000),
+    });
+    if (!res.ok) throw new Error(`${repo}#${issue}: ${res.status}`);
+    const { state, state_reason } = await res.json();
+    if (state === "closed" && state_reason !== "completed")
+      throw new Error(`${repo}#${issue} は直さずに閉じられた (${state_reason})。固定の理由を見直す`);
+    return { ok: state === "closed", detail: `${repo}#${issue} は ${state}${state_reason ? ` (${state_reason})` : ""}` };
+  },
   // .NET のチャネルが正式リリース (active) になったか
   async "dotnet-ga"({ channel }) {
     const index = await json("https://dotnetcli.blob.core.windows.net/dotnet/release-metadata/releases-index.json");
