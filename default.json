@@ -36,13 +36,6 @@
       "rangeStrategy": "widen"
     },
     {
-      "description": "svelte-check needs TypeScript 6 and 7 installed side by side, and reads the 7 half through the @typescript/native alias. Bumping the typescript entry to 7 leaves no 6 to pair with, which stops `bun run check` from starting at all. Hold it back until svelte-check drops the dual requirement. This was repeated in ashi, blog, lgtm, xool, yosegaki, mogiri and svelte-slider, so it lives here now; repositories that need a stricter cap (denpa: <6) keep their own rule, which wins because it comes later.",
-      "matchDepNames": [
-        "typescript"
-      ],
-      "allowedVersions": "<7"
-    },
-    {
       "description": "The moving .NET major tags (mcr.microsoft.com/dotnet/sdk:12.0, runtime-deps:12.0, ...) exist from the first preview in February and point at previews until the November GA, with no prerelease suffix for Renovate to see. Previews build, so CI stays green and the bump looks safe (danything/denpa-hub#4, 2026-10-31: sdk 10.0 -> 11.0 while 11 was still an RC). This holds repositories that are on a released major. Repositories already on a preview by choice (current version at or above the cap, like aizuchi and mado on 11.0 during 2026) are not matched and keep their digest updates. Raise the cap once a year after the GA, together with each repository's TargetFramework (raised to <12 on 2026-11-11, after the .NET 11 GA on 2026-11-10).",
       "matchDatasources": [
         "docker"

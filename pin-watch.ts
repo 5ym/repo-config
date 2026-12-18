@@ -23,12 +23,14 @@ const isPrerelease = (v: string) => SEMVER.exec(v)?.[1] !== undefined;
 const newestFirst = (a: string, b: string) => Bun.semver.order(b, a);
 
 const checks: Record<string, (c: Json) => Promise<Result>> = {
-  // 最新の版の peerDependencies が、その版を受け付けるか
+  // 最新の版の peerDependencies が、その版を受け付けるか。version が "latest" なら peer の今の latest で確かめる
+  // (相手が x.0.0 を飛ばして ^x.1.0 から受け付けると、x.0.0 で確かめていては外せることに気づけない)
   async "npm-peer"({ package: name, peer, version }) {
     const latest = await json(`https://registry.npmjs.org/${name}/latest`);
     const range: string | undefined = latest.peerDependencies?.[peer];
     if (!range) return { ok: false, detail: `${name}@${latest.version} に peerDependencies.${peer} が無い` };
-    return { ok: Bun.semver.satisfies(version, range), detail: `${name}@${latest.version} の ${peer} は ${range}` };
+    const want = version === "latest" ? (await json(`https://registry.npmjs.org/${peer}/latest`)).version : version;
+    return { ok: Bun.semver.satisfies(want, range), detail: `${name}@${latest.version} の ${peer} は ${range} (${want} で確かめた)` };
   },
   // 最新の版の依存 (optional・peer を含む) が、その版を受け付けるか (overrides で上げた間接依存)。依存しなくなったら外せる
   async "npm-dep"({ package: name, dep, version }) {

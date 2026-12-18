@@ -4,19 +4,10 @@
     {
       "id": "typescript-7-astro-check",
       "title": "astro check が TypeScript 7 に対応した",
-      "check": { "type": "npm-peer", "package": "@astrojs/check", "peer": "typescript", "version": "7.0.0" },
+      "check": { "type": "npm-peer", "package": "@astrojs/check", "peer": "typescript", "version": "latest" },
       "pins": [
         "danything/corp: renovate.json の typescript allowedVersions <7",
         "danything/blog: renovate.json の typescript allowedVersions <7"
-      ]
-    },
-    {
-      "id": "typescript-7-svelte-check",
-      "title": "svelte-check が TypeScript 7 に対応した",
-      "check": { "type": "npm-peer", "package": "svelte-check", "peer": "typescript", "version": "7.0.0" },
-      "pins": [
-        "5ym/repo-config: default.json の typescript allowedVersions <7",
-        "doa/todoroku・doa/worklog-cloud・doa/tamasagashi (Forgejo): renovate.json の typescript allowedVersions <7"
       ]
     },
     {

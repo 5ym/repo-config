@@ -51,12 +51,6 @@ contains(github.event.pull_request.labels.*.name, 'needs-review')
 ほかに `reviewers: ["5ym"]` で PR のレビュワーを指定します。**自動マージする PR にも付ける**
 (`assignAutomerge: true`。Renovate の既定では自動マージの PR にはレビュワーが付かない)。
 
-### TypeScript は 7 未満
-
-svelte-check が TypeScript 6 と 7 を並べて要る(7 は `@typescript/native` の別名で読む)ので、`typescript` を 7 に
-上げると `bun run check` が起動しなくなる。7 つのリポジトリで同じ規則を書いていたのをここにまとめた。
-もっと厳しく止めたいリポジトリ(denpa の `<6`)は自分の規則を持つ(後から読まれるほうが勝つ)。
-
 ### .NET は正式版が出るまで上げない
 
 `mcr.microsoft.com/dotnet/sdk:12.0` のような major のタグは、2月の最初のプレビューから11月の正式版までプレビューを指す。
@@ -94,7 +88,7 @@ Renovate の規則などで版を留めているもののうち、**相手が対
 
 | type | 外せる条件 |
 | --- | --- |
-| `npm-peer` | 最新の版の `peerDependencies` がその版を受け付ける (astro check・svelte-check の TypeScript など) |
+| `npm-peer` | 最新の版の `peerDependencies` がその版を受け付ける (astro check の TypeScript など)。`"latest"` なら相手の今の latest で確かめる (svelte-check は 7.0 を飛ばして `^7.1.0` から受け付けたので、`7.0.0` で確かめていて気づけなかった) |
 | `npm-dep` | 最新の版の依存 (`optionalDependencies`・`peerDependencies` を含む) がその版を受け付けるか、依存しなくなった (`overrides` で上げた間接依存) |
 | `npm-stable` | その版以上の正式版が出た (Blades 3.1.0) |
 | `nuget-dep` | NuGet の最新の正式版の依存がその版以上を引くか、依存しなくなった (直接参照で上げた間接依存) |
