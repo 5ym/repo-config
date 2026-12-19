@@ -17,7 +17,7 @@
       "pins": [
         "5ym/repo-config: default.json の typescript allowedVersions <7 (直った Bun の版が出てから)",
         "doa/todoroku・doa/tamasagashi (Forgejo): renovate.json の typescript allowedVersions <7",
-        "各リポジトリ (ashi・lgtm・sonae・yosegaki・smaen・worklog・svelte-slider・denpa・todoroku・tamasagashi): typescript を 7 に、@typescript/native と svelte-check の --tsgo を外し、tsconfig に contentMappers ({ \"package\": \"@sveltejs/ts-content-mapper\" }) と devDependencies に @sveltejs/ts-content-mapper を足す"
+        "各リポジトリ (ashi・lgtm・sonae・yosegaki・smaen・worklog・denpa・todoroku・tamasagashi): typescript を 7 に、@typescript/native と svelte-check の --tsgo を外し、tsconfig に contentMappers ({ \"package\": \"@sveltejs/ts-content-mapper\" }) と devDependencies に @sveltejs/ts-content-mapper を足す"
       ]
     },
     {
