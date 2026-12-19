@@ -2,22 +2,13 @@
   "$comment": "Renovate の規則などで版を留めているもののうち、相手が対応したら外すもの。pin-watch.yml が毎週確かめ、外せるようになったら issue を立てる。わざと留めているもの (gitops の postgres <18 など、人の作業が要るもの) は載せない",
   "watches": [
     {
-      "id": "typescript-7-astro-check",
-      "title": "astro check が TypeScript 7 に対応した",
-      "check": { "type": "npm-peer", "package": "@astrojs/check", "peer": "typescript", "version": "latest" },
-      "pins": [
-        "danything/corp: renovate.json の typescript allowedVersions <7",
-        "danything/blog: renovate.json の typescript allowedVersions <7"
-      ]
-    },
-    {
       "id": "typescript-7-bun-sync-api",
       "title": "Bun の子プロセスのパイプに _handle.fd が付いた (TypeScript 7 の sync API が Bun で動く)",
       "check": { "type": "github-issue-closed", "repo": "oven-sh/bun", "issue": 39747 },
       "pins": [
         "5ym/repo-config: default.json の typescript allowedVersions <7 (直った Bun の版が出てから)",
         "doa/todoroku・doa/tamasagashi (Forgejo): renovate.json の typescript allowedVersions <7",
-        "各リポジトリ (ashi・lgtm・sonae・yosegaki・smaen・worklog・svelte-slider・denpa・todoroku・tamasagashi): typescript を 7 に、@typescript/native と svelte-check の --tsgo を外し、tsconfig に contentMappers ({ \"package\": \"@sveltejs/ts-content-mapper\" }) と devDependencies に @sveltejs/ts-content-mapper を足す"
+        "各リポジトリ (worklog・svelte-slider・todoroku・tamasagashi): typescript を 7 に、@typescript/native と svelte-check の --tsgo を外し、tsconfig に contentMappers ({ \"package\": \"@sveltejs/ts-content-mapper\" }) と devDependencies に @sveltejs/ts-content-mapper を足す"
       ]
     },
     {
