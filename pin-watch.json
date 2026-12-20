@@ -90,6 +90,12 @@
         "5ym/noren: src/Noren/Noren.csproj の Microsoft.Bcl.Cryptography の直接参照 (GHSA-jhxf-6qff-p2jg)",
         "danything/koukan: src/Koukan/Koukan.csproj の Microsoft.Bcl.Cryptography の直接参照 (GHSA-jhxf-6qff-p2jg)"
       ]
+    },
+    {
+      "id": "codeql-kotlin-2-5",
+      "title": "CodeQL の対応する Kotlin の上限が 2.4.2x から変わった",
+      "check": { "type": "page-text-gone", "url": "https://codeql.github.com/docs/codeql-overview/supported-languages-and-frameworks/", "text": "to 2.4.2", "marker": "kotlinc" },
+      "pins": ["danything/denpa-tv: code scanning の既定の設定に java-kotlin を戻し、#174 を閉じる (Kotlin 2.5 に対応していれば)"]
     }
   ]
 }
