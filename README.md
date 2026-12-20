@@ -74,6 +74,12 @@ svelte-check が TypeScript 7 の sync API を使い、Bun ではそれが動か
 `peerDependencies` だけは `widen`(`^5.0.0` → `^5.0.0 || ^6.0.0`)。ライブラリが対応範囲として
 公開している値なので、最新に引き上げると利用者全員に更新を強いることになる。
 
+### Actions は SHA で固定する
+
+`helpers:pinGitHubActionDigests` で、ワークフローの `uses:` をコミットの SHA に書き換える(`actions/checkout@v7` → `actions/checkout@<SHA> # v7`)。
+タグは付け替えられるので、タグのままだと action の持ち主か乗っ取った人が中身を差し替えられる。SHA なら差し替わらない。
+固定したあとの更新も Renovate が SHA のまま出す。`.github/workflows` のほかに `.forgejo/workflows`・`.gitea/workflows` と `action.yml` も対象(Renovate の github-actions マネージャーの既定)。
+
 ### 自動マージの前提
 
 `platformAutomerge` を使うため、対象リポジトリ側で **Settings → General → Allow auto-merge** を有効にしておく必要があります。
