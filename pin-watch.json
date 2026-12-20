@@ -45,8 +45,7 @@
       "title": ".NET 12 が正式リリースになった",
       "check": { "type": "dotnet-ga", "channel": "12.0" },
       "pins": [
-        "5ym/repo-config: default.json の mcr.microsoft.com/dotnet/** matchCurrentVersion・allowedVersions <12 (上限を <13 に上げる。各リポジトリの TargetFramework も net12.0 に。README の説明と、この項目も次の版に書き換える)",
-        "5ym/repo-config: .github/workflows/codeql.yml の .NET SDK の既定 11.x (12.x に上げる。danything/aizuchi と danything/mado の codeql.yml が渡している dotnet-version: 11.x は Renovate が追わないので、消すか手で上げる)"
+        "5ym/repo-config: default.json の mcr.microsoft.com/dotnet/** matchCurrentVersion・allowedVersions <12 (上限を <13 に上げる。各リポジトリの TargetFramework も net12.0 に。README の説明と、この項目も次の版に書き換える)"
       ]
     },
     {
@@ -90,12 +89,6 @@
         "5ym/noren: src/Noren/Noren.csproj の Microsoft.Bcl.Cryptography の直接参照 (GHSA-jhxf-6qff-p2jg)",
         "danything/koukan: src/Koukan/Koukan.csproj の Microsoft.Bcl.Cryptography の直接参照 (GHSA-jhxf-6qff-p2jg)"
       ]
-    },
-    {
-      "id": "codeql-kotlin-2-5",
-      "title": "CodeQL の対応する Kotlin の上限が 2.4.2x から変わった",
-      "check": { "type": "page-text-gone", "url": "https://codeql.github.com/docs/codeql-overview/supported-languages-and-frameworks/", "text": "to 2.4.2", "marker": "kotlinc" },
-      "pins": ["danything/denpa-tv: code scanning の既定の設定に java-kotlin を戻し、#174 を閉じる (Kotlin 2.5 に対応していれば)"]
     }
   ]
 }
