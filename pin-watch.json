@@ -63,7 +63,7 @@
       "check": {
         "type": "page-text-gone",
         "url": "https://learn.microsoft.com/en-us/ef/core/performance/nativeaot-and-precompiled-queries",
-        "text": "highly experimental",
+        "text": "not yet suited for production",
         "marker": "Precompiled queries"
       },
       "pins": [
