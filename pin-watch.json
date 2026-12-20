@@ -50,6 +50,27 @@
       ]
     },
     {
+      "id": "blazor-server-aot",
+      "title": "サーバーで動かす Blazor が Native AOT に対応した",
+      "check": { "type": "github-issue-closed", "repo": "dotnet/aspnetcore", "issue": 51598 },
+      "pins": [
+        "danything・5ym の .NET の Web アプリ: 画面を RazorSlices から Blazor (サーバー側) に移すかを決める。EF Core の AOT (efcore-aot) と揃えば DB から画面まで型が一気通貫になる。lgtm など小さいアプリで先に試す"
+      ]
+    },
+    {
+      "id": "efcore-aot",
+      "title": "EF Core の Native AOT が実験的でなくなった",
+      "check": {
+        "type": "page-text-gone",
+        "url": "https://learn.microsoft.com/en-us/ef/core/performance/nativeaot-and-precompiled-queries",
+        "text": "highly experimental",
+        "marker": "Precompiled queries"
+      },
+      "pins": [
+        "danything・5ym の .NET のアプリ: Microsoft.Data.Sqlite と手書きの番号付き SQL から EF Core に移すかを決める (マイグレーションが AOT で動くかも確かめる)。lgtm など小さいアプリで先に試す"
+      ]
+    },
+    {
       "id": "mosp-tomcat",
       "title": "MosP の動作環境の Tomcat が 9.0 から変わった",
       "check": { "type": "page-text-gone", "url": "https://www.e-s-mind.com/environment/", "text": "Tomcat 9.0.X", "marker": "ミドルウェア" },
