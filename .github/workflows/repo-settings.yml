@@ -155,7 +155,9 @@ jobs:
               apply "$repo" "脆弱性の非公開の報告" オン -X PUT "repos/$repo/private-vulnerability-reporting"
             fi
             # 読めない (プランに無いなど) ときは not-configured とみなす
-            if [ "$(gh api "repos/$repo/code-scanning/default-setup" -q .state 2>/dev/null || echo not-configured)" != "not-configured" ]; then
+            # (gh api は失敗するとエラーの本文を標準出力に出すので、出力ごと置き換える)
+            state=$(gh api "repos/$repo/code-scanning/default-setup" -q .state 2>/dev/null) || state=not-configured
+            if [ "$state" != "not-configured" ]; then
               apply "$repo" "CodeQL" オフ -X PATCH "repos/$repo/code-scanning/default-setup" -f state=not-configured
             fi
           done
