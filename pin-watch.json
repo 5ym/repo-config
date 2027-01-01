@@ -32,6 +32,12 @@
       "pins": ["danything/outboard: package.json の overrides の react-router-dom"]
     },
     {
+      "id": "ws-miniflare",
+      "title": "miniflare が ws 8.23.4 以上に上がった",
+      "check": { "type": "npm-dep", "package": "miniflare", "dep": "ws", "version": "8.23.4" },
+      "pins": ["danything/gitops: pulumi/package.json の overrides の ws"]
+    },
+    {
       "id": "drizzle-kit-1",
       "title": "drizzle-kit 1.0 (@esbuild-kit を使わない) の正式版が出た",
       "check": { "type": "npm-stable", "package": "drizzle-kit", "version": "1.0.0" },

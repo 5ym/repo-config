@@ -38,7 +38,9 @@ const checks: Record<string, (c: Json) => Promise<Result>> = {
     const range: string | undefined =
       latest.dependencies?.[dep] ?? latest.optionalDependencies?.[dep] ?? latest.peerDependencies?.[dep];
     if (!range) return { ok: true, detail: `${name}@${latest.version} は ${dep} に依存していない` };
-    return { ok: Bun.semver.satisfies(version, range), detail: `${name}@${latest.version} の ${dep} は ${range}` };
+    // ぴったりの版で固定している相手 (miniflare の ws など) は、その版より上に飛んでも外せる
+    const ok = isVersion(range) ? Bun.semver.order(range, version) >= 0 : Bun.semver.satisfies(version, range);
+    return { ok, detail: `${name}@${latest.version} の ${dep} は ${range}` };
   },
   // その版以上の正式版 (プレリリースでない) が出ているか
   async "npm-stable"({ package: name, version }) {

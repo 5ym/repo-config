@@ -102,7 +102,7 @@ Renovate の規則などで版を留めているもののうち、**相手が対
 | type | 外せる条件 |
 | --- | --- |
 | `npm-peer` | 最新の版の `peerDependencies` がその版を受け付ける (astro check の TypeScript など)。`"latest"` なら相手の今の latest で確かめる (svelte-check は 7.0 を飛ばして `^7.1.0` から受け付けたので、`7.0.0` で確かめていて気づけなかった) |
-| `npm-dep` | 最新の版の依存 (`optionalDependencies`・`peerDependencies` を含む) がその版を受け付けるか、依存しなくなった (`overrides` で上げた間接依存) |
+| `npm-dep` | 最新の版の依存 (`optionalDependencies`・`peerDependencies` を含む) がその版を受け付ける (ぴったりの版で固定していれば、その版以上になった) か、依存しなくなった (`overrides` で上げた間接依存) |
 | `npm-stable` | その版以上の正式版が出た (Blades 3.1.0) |
 | `github-issue-closed` | GitHub の issue が直して閉じられた (Bun の `_handle.fd`)。直さずに閉じられたら error |
 | `nuget-dep` | NuGet の最新の正式版の依存がその版以上を引くか、依存しなくなった (直接参照で上げた間接依存) |
