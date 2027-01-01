@@ -34,6 +34,7 @@ const checks: Record<string, (c: Json) => Promise<Result>> = {
   },
   // 最新の版の依存 (optional・peer を含む) が、その版を受け付けるか (overrides で上げた間接依存)。依存しなくなったら外せる
   async "npm-dep"({ package: name, dep, version }) {
+    if (!isVersion(version)) throw new Error(`pin-watch.json の版 ${version} が semver ではない`);
     const latest = await json(`https://registry.npmjs.org/${name}/latest`);
     const range: string | undefined =
       latest.dependencies?.[dep] ?? latest.optionalDependencies?.[dep] ?? latest.peerDependencies?.[dep];
