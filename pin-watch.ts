@@ -34,11 +34,14 @@ const checks: Record<string, (c: Json) => Promise<Result>> = {
   },
   // 最新の版の依存 (optional・peer を含む) が、その版を受け付けるか (overrides で上げた間接依存)。依存しなくなったら外せる
   async "npm-dep"({ package: name, dep, version }) {
+    if (!isVersion(version)) throw new Error(`pin-watch.json の版 ${version} が semver ではない`);
     const latest = await json(`https://registry.npmjs.org/${name}/latest`);
     const range: string | undefined =
       latest.dependencies?.[dep] ?? latest.optionalDependencies?.[dep] ?? latest.peerDependencies?.[dep];
     if (!range) return { ok: true, detail: `${name}@${latest.version} は ${dep} に依存していない` };
-    return { ok: Bun.semver.satisfies(version, range), detail: `${name}@${latest.version} の ${dep} は ${range}` };
+    // ぴったりの版で固定している相手 (miniflare の ws など) は、その版より上に飛んでも外せる
+    const ok = isVersion(range) ? Bun.semver.order(range, version) >= 0 : Bun.semver.satisfies(version, range);
+    return { ok, detail: `${name}@${latest.version} の ${dep} は ${range}` };
   },
   // その版以上の正式版 (プレリリースでない) が出ているか
   async "npm-stable"({ package: name, version }) {
